@@ -23,7 +23,7 @@ function Get-WindowsRelease {
         Device edition, used only to resolve the correct end-of-servicing date
         when -AsObject is used. Enterprise/Education get a longer servicing
         window (36 months) than Home/Pro (24 months). Defaults to "Enterprise"
-        since that's the common case for AVD/managed fleets.
+        since that's the common case for managed enterprise fleets.
 
     .PARAMETER AsObject
         Return a structured [PSCustomObject] instead of a plain release-name string.

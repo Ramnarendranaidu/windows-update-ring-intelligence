@@ -5,8 +5,8 @@ function Get-RingInputSelection {
 
     .DESCRIPTION
         Asks the operator whether they want to filter/report on rings by
-        Ring Name (e.g. "Pilot", "Broad", "Critical") or Ring ID (GUID or
-        numeric identifier from Intune / Nerdio / WSUS), then collects a
+        Ring Name (e.g. "Test", "Fast", "Broad") or Ring ID (GUID or
+        numeric identifier from Intune / WSUS), then collects a
         comma-separated list and returns it as a trimmed string array.
 
         Designed to feed the -RingName or -RingId parameters of
@@ -15,7 +15,7 @@ function Get-RingInputSelection {
     .EXAMPLE
         $Selection = Get-RingInputSelection
         Choose input type: 1 = Ring Name, 2 = Ring ID
-        Enter ring Name values (comma separated): Pilot, Broad
+        Enter ring Name values (comma separated): Fast, Broad
 
     .OUTPUTS
         PSCustomObject with InputType ("Name"/"Id") and Values (string[])

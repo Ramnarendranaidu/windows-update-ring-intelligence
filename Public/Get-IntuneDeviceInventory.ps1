@@ -26,7 +26,7 @@ function Get-IntuneDeviceInventory {
 
     .PARAMETER RingGroupMap
         Hashtable mapping ring name -> Entra ID group Object ID, e.g.:
-        @{ "Pilot" = "<group-guid>"; "Broad" = "<group-guid>"; "Critical" = "<group-guid>" }
+        @{ "Test" = "<group-guid>"; "Fast" = "<group-guid>"; "Broad" = "<group-guid>" }
 
     .PARAMETER Filter
         Optional OData filter passed through to Get-MgDeviceManagementManagedDevice
@@ -36,13 +36,13 @@ function Get-IntuneDeviceInventory {
         Connect-MgGraph -Scopes "DeviceManagementManagedDevices.Read.All","GroupMember.Read.All"
 
         $RingMap = @{
-            "Pilot"    = "11111111-1111-1111-1111-111111111111"
-            "Broad"    = "22222222-2222-2222-2222-222222222222"
-            "Critical" = "33333333-3333-3333-3333-333333333333"
+            "Test"  = "11111111-1111-1111-1111-111111111111"
+            "Fast"  = "22222222-2222-2222-2222-222222222222"
+            "Broad" = "33333333-3333-3333-3333-333333333333"
         }
 
         $Devices = Get-IntuneDeviceInventory -RingGroupMap $RingMap
-        $Devices | New-WindowsUpdateRingReport -RingName "Pilot"
+        $Devices | New-WindowsUpdateRingReport -RingName "Test"
 
     .OUTPUTS
         PSCustomObject[] with DeviceName, OSVersion, RingName, AzureADDeviceId

@@ -24,14 +24,15 @@ function Get-RingDefinition {
         Get-RingDefinition
 
     .EXAMPLE
-        Get-RingDefinition -Name "Pilot","Broad"
+        Get-RingDefinition -Name "Fast","Broad"
 
     .EXAMPLE
         Get-RingDefinition -Path "C:\Config\OrgRingDefinitions.psd1"
 
     .OUTPUTS
         PSCustomObject[] with Name, Description, FeatureDeferralDays,
-        QualityDeferralDays, TargetPercentage
+        QualityDeferralDays, DriverDeferralDays, DriverApprovalMethod,
+        TargetPercentage
     #>
     [CmdletBinding()]
     [OutputType([PSCustomObject[]])]
@@ -61,11 +62,13 @@ function Get-RingDefinition {
 
     $Rings = foreach ($Ring in $Data.Rings) {
         [PSCustomObject]@{
-            Name                = $Ring.Name
-            Description         = $Ring.Description
-            FeatureDeferralDays = [int]$Ring.FeatureDeferralDays
-            QualityDeferralDays = [int]$Ring.QualityDeferralDays
-            TargetPercentage    = [int]$Ring.TargetPercentage
+            Name                 = $Ring.Name
+            Description          = $Ring.Description
+            FeatureDeferralDays  = [int]$Ring.FeatureDeferralDays
+            QualityDeferralDays  = [int]$Ring.QualityDeferralDays
+            DriverDeferralDays   = if ($null -ne $Ring.DriverDeferralDays) { [int]$Ring.DriverDeferralDays } else { $null }
+            DriverApprovalMethod = $Ring.DriverApprovalMethod
+            TargetPercentage     = [int]$Ring.TargetPercentage
         }
     }
 
